@@ -12,6 +12,8 @@ AeroSpace's gap settings are global across layouts.
 `accordion-padding = 0` aligns all stacked windows at the same position. This
 also removes AeroSpace's visible side strips; use `alt-x` / `alt-c` to switch.
 
+Workspace 1 restores the overlapping accordion (`h_accordion`) at startup and
+when entering it, including after a temporary layout toggle.
 Workspace 2 uses side-by-side tiles (`h_tiles`); workspace 3 uses top/bottom
 tiles (`v_tiles`); workspace 4 arranges four tiled windows as a 2×2 grid;
 workspace 9 uses the original overlapping accordion. The layouts are applied

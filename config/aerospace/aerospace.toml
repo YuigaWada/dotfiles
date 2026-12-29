@@ -11,12 +11,19 @@ accordion-padding = 0
 persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 on-focused-monitor-changed = []
 after-startup-command = [
+  'layout --workspace 1 --root h_accordion',
   'layout --workspace 2 --root h_tiles',
   'layout --workspace 3 --root v_tiles',
   'layout --workspace 4 --root h_tiles',
   'layout --workspace 9 --root h_accordion',
 ]
-exec-on-workspace-change = ['/run/current-system/sw/bin/aerospace-actions', 'workspace-layout']
+# Keep ws1 stacked even if a layout toggle or interrupted tab grouping left it tiled.
+exec-on-workspace-change = ['/bin/bash', '-c', '''
+  if [ "$AEROSPACE_FOCUSED_WORKSPACE" = 1 ]; then
+    exec /run/current-system/sw/bin/aerospace layout --workspace 1 --root h_accordion
+  fi
+  exec /run/current-system/sw/bin/aerospace-actions workspace-layout
+''']
 
 # Default working layout margins.
 gaps.inner.horizontal = 12
