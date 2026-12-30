@@ -7,8 +7,8 @@
 }:
 
 let
-  mediaanalysisdAffectedProductVersion = "15.3";
-  mediaanalysisdAffectedBuildVersion = "24D60";
+  mediaanalysisdAffectedProductVersion = "26.7.5";
+  mediaanalysisdAffectedBuildVersion = "25G450";
 in
 {
   home.sessionVariables.BROWSER = "open";
@@ -39,8 +39,9 @@ in
     };
   };
 
-  # macOS 15.3 (24D60) can let mediaanalysisd recreate a very large container.
-  # Stop applying the workaround automatically as soon as macOS is updated.
+  # Keep the mediaanalysisd cleanup enabled on this host's current macOS.
+  # This is an explicit workaround target, not a claim that other releases are fixed.
+  # Reassess the target after an OS update before applying the destructive cleanup.
   launchd.agents.mediaanalysisd-cleanup = {
     enable = true;
     config = {
