@@ -11,6 +11,8 @@ let
   mediaanalysisdAffectedBuildVersion = "25G450";
 in
 {
+  imports = [ ./yuime.nix ];
+
   home.sessionVariables.BROWSER = "open";
 
   # Do not expose app bundles that may be carried by transitive CLI
